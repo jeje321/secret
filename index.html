@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Lexend', sans-serif;
+  background: white;
+}
+
+.container {
+  text-align: center;
+}
+
+img {
+  width: 300px;
+  max-width: 100%;
+}
+
+#title {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 300;
+  color: black;
+}
+
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+button {
+  font-family: 'Lexend', sans-serif;
+  border: 1px solid rgba(0,0,0,0.35);
+  background: #f6f6f6;
+  color: black;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* YES button */
+#yes {
+  width: 80px;
+  height: 80px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* NO button */
+#no {
+  font-size: 10px;
+  font-weight: 300;
+  padding: 4px 6px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<img id="gif"
+src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyd3RxYTA2ZGZ1MmU0aDhhcDcyZ3h4ZzRlY25wMmk5bHQ1NnVhbGZ4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DENjqVtIYd55u/giphy.gif">
+
+<div id="title">will you be my valentine?</div>
+
+<div class="buttons">
+  <button id="yes">yes</button>
+  <button id="no">no</button>
+</div>
+
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const title = document.getElementById("title");
+const gif = document.getElementById("gif");
+
+/* YOUR GIFS — EXACT */
+const MAIN_GIF =
+"https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyd3RxYTA2ZGZ1MmU0aDhhcDcyZ3h4ZzRlY25wMmk5bHQ1NnVhbGZ4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DENjqVtIYd55u/giphy.gif";
+
+const NO_GIF =
+"https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyOWpxcjA5ZzN2M3YwMnJ6OWtsMnRnY24xcHllNXJ4Z2t2ZDBnaGhrZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fFa05KbZowXiEIyRse/giphy.gif";
+
+const YES_GIF =
+"https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUybzAweTl1NXJieHJxM3p1Mm12OXJwMm9nMHZwZTZwcXhydmMyNWx0MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/toHk1wZ75jNO8/giphy.gif";
+
+let yesSize = 80;
+let yesFont = 12;
+let noClicks = 0;
+
+const noTexts = [
+  "you sure about it?",
+  "are you really not gonna press the yes?",
+  "pretty please?",
+  "just press yes baby.",
+  "last last chance",
+  "fine walang bembang.."
+];
+
+noBtn.onclick = () => {
+  gif.src = NO_GIF;
+
+  if (noClicks < noTexts.length) {
+    noBtn.textContent = noTexts[noClicks];
+    noClicks++;
+  }
+
+  yesSize += 20;
+  yesFont += 2;
+
+  yesBtn.style.width = yesSize + "px";
+  yesBtn.style.height = yesSize + "px";
+  yesBtn.style.fontSize = yesFont + "px";
+};
+
+yesBtn.onclick = () => {
+  gif.src = YES_GIF;
+  title.textContent =
+    "yes thank you my lovelove hoping for the bembang night";
+
+  yesSize += 20;
+  yesFont += 3;
+
+  yesBtn.style.width = yesSize + "px";
+  yesBtn.style.height = yesSize + "px";
+  yesBtn.style.fontSize = yesFont + "px";
+};
+</script>
+
+</body>
+</html>
